@@ -96,7 +96,12 @@ const rechargePlanSchema = Joi.object({
         }).unknown(true)
     )),
     additionalDetails: Joi.string().allow(null, ""),
+    isActive: Joi.boolean(),
 }).unknown(true);
+
+const planStatusSchema = Joi.object({
+    isActive: Joi.boolean().required(),
+});
 
 // Coupon (admin create/update)
 const couponSchema = Joi.object({
@@ -193,6 +198,7 @@ module.exports = {
     walletAdjustSchema,
     refundSchema,
     rechargePlanSchema,
+    planStatusSchema,
     verifyCardDetailsSchema,
     validateCouponSchema,
     verifyOtpSchema,

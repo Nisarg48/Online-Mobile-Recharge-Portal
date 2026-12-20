@@ -2,8 +2,14 @@ const Recharge_Plan = require("../Models/Recharge_Plan");
 
 // Get Recharge_Plan
 const getRecharge_Plan = async (req, res) => {
-    try{
-        const recharge_Plan = await Recharge_Plan.find();
+    try {
+        const filter = {};
+        // Public listing hides disabled plans; admins can request everything.
+        const includeInactive = req.query.includeInactive === "true";
+        if (!includeInactive) {
+            filter.isActive = { $ne: false };
+        }
+        const recharge_Plan = await Recharge_Plan.find(filter).sort({ platform: 1, price: 1 });
         res.status(200).json(recharge_Plan);
     } catch (error) {
         console.error("Error in getRecharge_Plan:", error);
@@ -80,10 +86,26 @@ const deleteRecharge_Plan = async (req, res) => {
     }
 };
 
+const setPlanStatus = async (req, res) => {
+    try {
+        const plan = await Recharge_Plan.findByIdAndUpdate(
+            req.params.id,
+            { isActive: req.body.isActive },
+            { new: true }
+        );
+        if (!plan) return res.status(404).json({ error: "Plan not found" });
+        res.status(200).json(plan);
+    } catch (error) {
+        console.error("Error in setPlanStatus:", error);
+        res.status(500).json({ error: "Internal Server Error" });
+    }
+};
+
 module.exports = { 
     getRecharge_Plan,
     getRecharge_PlanById,
     addRecharge_Plan,
     updateRecharge_Plan,
     deleteRecharge_Plan,
+    setPlanStatus,
 };

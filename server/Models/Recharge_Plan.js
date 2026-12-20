@@ -19,6 +19,7 @@ const Recharge_Plan_Schema = new mongoose.Schema({
         icon: { type: String, default: "" },
     }],
     additionalDetails: { type: String, default: "" },
+    isActive: { type: Boolean, default: true },
 }, { timestamps: true });
 
 Recharge_Plan_Schema.index({ platform: 1, category: 1 });

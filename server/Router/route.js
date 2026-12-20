@@ -9,6 +9,7 @@ const {
     toggleAutoRechargeSchema,
     changeUserRoleSchema,
     rechargePlanSchema,
+    planStatusSchema,
     verifyCardDetailsSchema,
     validateCouponSchema,
     verifyOtpSchema,
@@ -29,6 +30,7 @@ const {
     addRecharge_Plan,
     updateRecharge_Plan,
     deleteRecharge_Plan,
+    setPlanStatus,
 } = require("../Controllers/Recharge_Plan_Controller");
 
 const {
@@ -106,6 +108,7 @@ router.get('/getRecharge_Plan', getRecharge_Plan);
 router.get('/getRecharge_PlanById/:id', verifyToken, getRecharge_PlanById);
 router.post('/addRecharge_Plan', verifyToken, isAdmin, validate(rechargePlanSchema), addRecharge_Plan);
 router.put('/updateRecharge_Plan/:id', verifyToken, isAdmin, validate(rechargePlanSchema), updateRecharge_Plan);
+router.patch('/updateRecharge_Plan/:id/status', verifyToken, isAdmin, validate(planStatusSchema), setPlanStatus);
 router.delete('/deleteRecharge_Plan/:id', verifyToken, isAdmin, deleteRecharge_Plan);
 
 // Transaction

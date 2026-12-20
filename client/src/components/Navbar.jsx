@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import {
     FaNetworkWired, FaExchangeAlt, FaQuestionCircle, FaSignOutAlt,
     FaSignInAlt, FaUserCircle,     FaChevronDown, FaChevronUp,     FaUsers,
-    FaBars, FaTimes, FaChartPie, FaTag, FaComment, FaMap,     FaCog, FaHistory
+    FaBars, FaTimes, FaChartPie, FaTag, FaComment, FaMap,     FaCog, FaHistory, FaClipboardList
 } from 'react-icons/fa';
 import { CgProfile } from 'react-icons/cg';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -168,6 +168,13 @@ function Navbar() {
                                                     className="block px-4 py-2 text-sm text-gray-300 hover:bg-[#2a2a2a] hover:text-white transition"
                                                 >
                                                     <FaExchangeAlt size={14} className="mr-2" /> Transactions
+                                                </Link>
+                                                <Link
+                                                    to="/admin/plans"
+                                                    onClick={() => setShowAdminDropdown(false)}
+                                                    className="block px-4 py-2 text-sm text-gray-300 hover:bg-[#2a2a2a] hover:text-white transition"
+                                                >
+                                                    <FaClipboardList size={14} className="mr-2" /> Plans
                                                 </Link>
                                                 <Link
                                                     to="/admin/audit"
@@ -355,6 +362,16 @@ function Navbar() {
                                                             className="block w-full px-3 py-2 text-left text-gray-300 hover:bg-[#2a2a2a] hover:text-[#50c878] transition flex items-center gap-3"
                                                         >
                                                             <FaExchangeAlt size={14} className="mr-2" /> Transactions
+                                                        </button>
+                                                        <button
+                                                            onClick={() => {
+                                                                navigate('/admin/plans');
+                                                                setShowAdminDropdown(false);
+                                                                setMobileMenuOpen(false);
+                                                            }}
+                                                            className="block w-full px-3 py-2 text-left text-gray-300 hover:bg-[#2a2a2a] hover:text-[#50c878] transition flex items-center gap-3"
+                                                        >
+                                                            <FaClipboardList size={14} className="mr-2" /> Plans
                                                         </button>
                                                         <button
                                                             onClick={() => {

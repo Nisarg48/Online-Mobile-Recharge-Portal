@@ -1,12 +1,13 @@
 import { NavLink } from "react-router-dom";
 import {
-    FaChartPie, FaMap, FaExchangeAlt, FaTag, FaComment, FaUsers, FaHistory,
+    FaChartPie, FaMap, FaExchangeAlt, FaTag, FaComment, FaUsers, FaHistory, FaClipboardList,
 } from "react-icons/fa";
 
 const TABS = [
     { to: "/admin/dashboard", label: "Dashboard", icon: FaChartPie },
     { to: "/admin/regions", label: "Regions", icon: FaMap },
     { to: "/admin/transactions", label: "Transactions", icon: FaExchangeAlt },
+    { to: "/admin/plans", label: "Plans", icon: FaClipboardList },
     { to: "/admin/coupons", label: "Coupons", icon: FaTag },
     { to: "/admin/feedback", label: "Feedback", icon: FaComment },
     { to: "/User_Management", label: "Users", icon: FaUsers },
