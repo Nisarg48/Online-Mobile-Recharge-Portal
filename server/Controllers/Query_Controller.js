@@ -27,7 +27,6 @@ const submitQuery = async (req, res) => {
         });
 
         await newQuery.save();
-        console.log("Query saved successfully!");
 
         res.status(201).json({ message: "Query submitted successfully", query: newQuery });
 

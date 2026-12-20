@@ -139,8 +139,6 @@ const verify_card_details = async (req, res) => {
 
         await newOtp.save();
 
-        console.log("OTP saved successfully in DB!");
-
         // Prepare OTP message based on transaction type
         let messageBody;
         if (transactionType === "recharge") {
