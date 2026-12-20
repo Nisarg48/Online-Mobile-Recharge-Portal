@@ -54,6 +54,7 @@ const TreemapCell = (props) => {
 const Regions = () => {
     const [data, setData] = useState(null);
     const [loading, setLoading] = useState(true);
+    const [selectedRegion, setSelectedRegion] = useState("");
 
     useEffect(() => {
         const fetchRegions = async () => {
@@ -98,6 +99,8 @@ const Regions = () => {
     const chartRegions = knownRegions.slice(0, 10);
     const totalUsers = data.totals.users || 0;
     const totalRevenue = data.totals.revenue || 0;
+    const selectedRegionData = knownRegions.find((r) => r.region === selectedRegion) || null;
+    const selectedCities = (data.byCity || []).filter((c) => c.region === selectedRegion);
 
     return (
         <PageLayout title="Regional Analytics">
@@ -233,7 +236,8 @@ const Regions = () => {
                                 knownRegions.map((region) => (
                                     <tr
                                         key={region.region}
-                                        className="border-b border-[#444444] hover:bg-[#2a2a2a]/50"
+                                        onClick={() => setSelectedRegion((prev) => (prev === region.region ? "" : region.region))}
+                                        className={`cursor-pointer border-b border-[#444444] hover:bg-[#2a2a2a]/50 ${selectedRegion === region.region ? "bg-[#50c878]/10" : ""}`}
                                     >
                                         <td className="px-4 py-2 font-medium">{region.region}</td>
                                         <td className="px-4 py-2 text-right">{region.users}</td>
@@ -267,6 +271,57 @@ const Regions = () => {
                     </table>
                 </div>
             </div>
+
+            {selectedRegionData && (
+                <div className="mt-6 overflow-hidden rounded-xl border border-[#444444] bg-[#1e1e1e]">
+                    <div className="flex items-center justify-between px-4 py-3">
+                        <div>
+                            <h3 className="text-base font-semibold text-white">{selectedRegionData.region}</h3>
+                            <p className="text-xs text-gray-500">
+                                {selectedRegionData.users} users · {selectedRegionData.recharges} recharges · ₹{selectedRegionData.revenue} revenue
+                            </p>
+                        </div>
+                        <button
+                            onClick={() => setSelectedRegion("")}
+                            className="text-xs text-gray-400 hover:text-white"
+                        >
+                            Clear
+                        </button>
+                    </div>
+                    <div className="overflow-x-auto">
+                        <table className="w-full text-sm text-white">
+                            <thead>
+                                <tr className="border-b border-[#444444] text-left text-gray-400">
+                                    <th className="px-4 pb-2">City</th>
+                                    <th className="px-4 pb-2 text-right">Users</th>
+                                    <th className="px-4 pb-2 text-right">Recharges</th>
+                                    <th className="px-4 pb-2 text-right">Revenue (₹)</th>
+                                    <th className="px-4 pb-2 text-right">Avg Ticket (₹)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {selectedCities.length > 0 ? (
+                                    selectedCities.map((city) => (
+                                        <tr key={`${city.region}-${city.city || "unknown"}`} className="border-b border-[#444444]">
+                                            <td className="px-4 py-2">{city.city || "Unspecified city"}</td>
+                                            <td className="px-4 py-2 text-right">{city.users}</td>
+                                            <td className="px-4 py-2 text-right text-[#50c878]">{city.recharges}</td>
+                                            <td className="px-4 py-2 text-right">₹{city.revenue}</td>
+                                            <td className="px-4 py-2 text-right">₹{city.avgTicket}</td>
+                                        </tr>
+                                    ))
+                                ) : (
+                                    <tr>
+                                        <td colSpan={5} className="px-4 py-6 text-center text-gray-500">
+                                            No city-level data for this region.
+                                        </td>
+                                    </tr>
+                                )}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            )}
         </PageLayout>
     );
 };
