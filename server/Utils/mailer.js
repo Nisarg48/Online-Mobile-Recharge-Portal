@@ -1,4 +1,5 @@
 const nodemailer = require("nodemailer");
+const logger = require("./logger");
 
 let transporter = null;
 
@@ -21,7 +22,7 @@ const getTransporter = () => {
 // developers can still complete flows (e.g. password reset) locally.
 const sendMail = async ({ to, subject, text }) => {
     if (!isConfigured()) {
-        console.log(`[mailer] EMAIL not configured. Intended email to ${to}: "${subject}"\n${text}`);
+        logger.info(`[mailer] EMAIL not configured. Intended email to ${to}: "${subject}"`);
         return false;
     }
     try {
@@ -32,9 +33,9 @@ const sendMail = async ({ to, subject, text }) => {
             text,
         });
         return true;
-    } catch (error) {
-        console.error("[mailer] Failed to send email:", error.message);
-        console.log(`[mailer] Fallback content for ${to}: "${subject}"\n${text}`);
+    } catch (err) {
+        logger.error("[mailer] Failed to send email:", err.message);
+        logger.info(`[mailer] Fallback: email to ${to} could not be delivered.`);
         return false;
     }
 };

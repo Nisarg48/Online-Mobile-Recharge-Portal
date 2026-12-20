@@ -7,6 +7,14 @@ const userRoutes = require("./Router/route");
 const cron = require("node-cron");
 const { processDueAutoRecharges } = require("./Controllers/AutoRecharge_Controller");
 const { generalLimiter } = require("./Middleware/rateLimit");
+const logger = require("./Utils/logger");
+
+const requiredEnv = ["CONNECTION_STRING", "ACCESS_TOKEN_SECRET", "REFRESH_TOKEN_SECRET"];
+const missingEnv = requiredEnv.filter((name) => !process.env[name]);
+if (missingEnv.length > 0) {
+    logger.error(`Missing required environment variables: ${missingEnv.join(", ")}`);
+    process.exit(1);
+}
 
 const app = express();
 const port = process.env.PORT || 5000;
@@ -71,32 +79,32 @@ app.use((err, req, res, next) => {
     if (err && err.message === "Not allowed by CORS") {
         return res.status(403).json({ message: "Origin not allowed" });
     }
-    console.error("Unhandled error:", err);
+    logger.error("Unhandled error:", err.message);
     res.status(500).json({ message: "Internal Server Error" });
 });
 
 const start = async () => {
     try {
         await connectDB(process.env.CONNECTION_STRING);
-        console.log("Connected to the database");
+        logger.info("Connected to the database");
 
         // Schedule the auto-recharge job to run every 2 hours
-        cron.schedule('0 */2 * * *', async () => {
-            console.log("\n--- Running auto-recharge job ---");
+        cron.schedule("0 */2 * * *", async () => {
+            logger.info("Running auto-recharge job");
             try {
                 const summary = await processDueAutoRecharges();
-                console.log(
+                logger.info(
                     `Auto-recharge: ${summary.success} success, ${summary.failed} failed, ` +
                         `${summary.skipped} skipped (${summary.total} enabled)`
                 );
-            } catch (error) {
-                console.error("Error in auto-recharge job:", error);
+            } catch (err) {
+                logger.error("Error in auto-recharge job:", err.message);
             }
         });
 
-        app.listen(port, () => console.log(`Server is running on port ${port}`));
-    } catch (error) {
-        console.error("Failed to connect to DB", error);
+        app.listen(port, () => logger.info(`Server is running on port ${port}`));
+    } catch (err) {
+        logger.error("Failed to connect to DB", err.message);
         process.exit(1);
     }
 };
