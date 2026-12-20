@@ -77,6 +77,7 @@ const {
     getMyFeedback,
     getPublicFeedback,
     getAllFeedback,
+    deleteFeedback,
 } = require("../Controllers/Feedback_Controller");
 
 const {
@@ -165,5 +166,6 @@ router.get('/feedback/public', getPublicFeedback);
 router.get('/feedback/myFeedback', verifyToken, getMyFeedback);
 router.post('/feedback/createFeedback', verifyToken, contentLimiter, validate(createFeedbackSchema), createFeedback);
 router.get('/feedback/getAllFeedback', verifyToken, isAdmin, getAllFeedback);
+router.delete('/feedback/deleteFeedback/:id', verifyToken, isAdmin, deleteFeedback);
 
 module.exports = router;

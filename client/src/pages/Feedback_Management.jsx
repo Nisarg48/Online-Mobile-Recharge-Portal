@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import PageLayout from "./PageLayout";
 import AdminTabs from "../components/AdminTabs";
-import { FaStar, FaCheck, FaUser, FaComment } from "react-icons/fa";
+import { FaStar, FaCheck, FaUser, FaComment, FaTrash } from "react-icons/fa";
 import API from "../Utils/api";
 import { formatDateTime } from "../Utils/format";
 import { toast } from "../Utils/toast";
@@ -25,6 +25,18 @@ const Feedback_Management = () => {
     useEffect(() => {
         fetchFeedback();
     }, []);
+
+    const handleDelete = async (id) => {
+        if (!window.confirm("Remove this feedback entry?")) return;
+        try {
+            await API.delete(`/feedback/deleteFeedback/${id}`);
+            setFeedback((prev) => prev.filter((item) => item._id !== id));
+            toast.success("Feedback removed");
+        } catch (err) {
+            console.error("Error deleting feedback:", err);
+            toast.error(err.response?.data?.message || "Failed to remove feedback");
+        }
+    };
 
     const stars = (rating) => {
         const full = Math.floor(rating);
@@ -70,6 +82,7 @@ const Feedback_Management = () => {
                             <th className="p-3 text-left">Message</th>
                             <th className="p-3 text-center">Linked Recharge</th>
                             <th className="p-3 text-left">Submitted</th>
+                            <th className="p-3 text-center">Actions</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -110,12 +123,22 @@ const Feedback_Management = () => {
                                         <td className="p-3 text-gray-400 text-sm">
                                             {formatDateTime(f.createdAt)}
                                         </td>
+                                        <td className="p-3 text-center">
+                                            <button
+                                                onClick={() => handleDelete(f._id)}
+                                                className="inline-flex items-center gap-1 rounded border border-[#ef4444]/40 px-2.5 py-1.5 text-xs text-[#ef4444] hover:bg-[#ef4444]/10"
+                                                title="Remove feedback"
+                                            >
+                                                <FaTrash size={11} />
+                                                Remove
+                                            </button>
+                                        </td>
                                     </tr>
                                 );
                             })
                         ) : (
                             <tr>
-                                <td colSpan={5} className="py-6 text-center text-gray-500">
+                                <td colSpan={6} className="py-6 text-center text-gray-500">
                                     No feedback yet.
                                 </td>
                             </tr>
