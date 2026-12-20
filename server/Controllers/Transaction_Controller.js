@@ -1,5 +1,6 @@
 const Transaction = require("../Models/Transaction");
 const RechargePlan = require("../Models/Recharge_Plan");
+const logger = require('../Utils/logger');
 
 const isOwnerOrAdmin = (transaction, user) =>
     user.role === "admin" || String(transaction.user_id) === String(user.userId);
@@ -51,7 +52,7 @@ const getLastTransaction = async (req, res) => {
 
         res.status(200).json(lastTransaction);
     } catch (error) {
-        console.error("Error fetching last transaction:", error);
+        logger.error("Error fetching last transaction:", error);
         res.status(500).json({ message: error.message });
     }
 };
@@ -127,7 +128,7 @@ const getPopularPlans = async (provider) => {
         const popularPlans = await RechargePlan.find({ _id: { $in: sortedPlanIds } });
         return popularPlans;
     } catch (error) {
-        console.error("Error fetching popular plans:", error);
+        logger.error("Error fetching popular plans:", error);
         return [];
     }
 };
@@ -176,7 +177,7 @@ const getRecommendedPlan = async (userId, provider) => {
             .sort({ price: 1 })
             .limit(3);
     } catch (error) {
-        console.error("Error fetching recommended plans:", error);
+        logger.error("Error fetching recommended plans:", error);
         return [];
     }
 };
@@ -202,7 +203,7 @@ const getSuggestedPlans = async (req, res) => {
 
         res.status(200).json(response);
     } catch (error) {
-        console.error("Error fetching suggested plans:", error);
+        logger.error("Error fetching suggested plans:", error);
         res.status(500).json({ error: "Error fetching suggested plans" });
     }
 };

@@ -1,6 +1,7 @@
 const mongoose = require("mongoose");
 const Coupon = require("../Models/Coupon");
 const RechargePlan = require("../Models/Recharge_Plan");
+const logger = require('../Utils/logger');
 const {
     PLATFORM_CHARGE,
     findUsableCoupon,
@@ -38,7 +39,7 @@ const validateCoupon = async (req, res) => {
             finalAmount: Math.max(0, baseAmount - discount),
         });
     } catch (error) {
-        console.error("Coupon validation error:", error);
+        logger.error("Coupon validation error:", error);
         return res.status(500).json({ success: false, message: "Server error" });
     }
 };
@@ -49,7 +50,7 @@ const listCoupons = async (_req, res) => {
         const coupons = await Coupon.find().sort({ createdAt: -1 }).lean();
         return res.status(200).json({ success: true, data: coupons });
     } catch (error) {
-        console.error("List coupons error:", error);
+        logger.error("List coupons error:", error);
         return res.status(500).json({ success: false, message: "Server error" });
     }
 };
@@ -64,7 +65,7 @@ const addCoupon = async (req, res) => {
         const coupon = await Coupon.create(req.body);
         return res.status(201).json({ success: true, data: coupon });
     } catch (error) {
-        console.error("Add coupon error:", error);
+        logger.error("Add coupon error:", error);
         if (error.code === 11000) {
             return res.status(400).json({ success: false, message: "Coupon code already exists." });
         }
@@ -88,7 +89,7 @@ const updateCoupon = async (req, res) => {
         }
         return res.status(200).json({ success: true, data: coupon });
     } catch (error) {
-        console.error("Update coupon error:", error);
+        logger.error("Update coupon error:", error);
         if (error.code === 11000) {
             return res.status(400).json({ success: false, message: "Coupon code already exists." });
         }
@@ -109,7 +110,7 @@ const deleteCoupon = async (req, res) => {
         }
         return res.status(200).json({ success: true, message: "Coupon deleted." });
     } catch (error) {
-        console.error("Delete coupon error:", error);
+        logger.error("Delete coupon error:", error);
         return res.status(500).json({ success: false, message: "Server error" });
     }
 };

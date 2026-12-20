@@ -35,6 +35,7 @@ const Coupon = require("../Models/Coupon");
 const AutoRechargeLog = require("../Models/AutoRechargeLog");
 
 const plans = require("./plans.json");
+const logger = require('../Utils/logger');
 
 const DAY = 24 * 60 * 60 * 1000;
 const DEMO_SEED_VERSION = 2;
@@ -187,7 +188,7 @@ const seedPlans = async () => {
         },
     }));
     const result = await RechargePlan.bulkWrite(operations);
-    console.log(
+    logger.info(
         `Plans: ${result.upsertedCount} inserted, ${result.modifiedCount} updated ` +
         `(${plans.length} total)`
     );
@@ -307,7 +308,7 @@ const seedUsers = async () => {
         results.push({ user, stale, def });
     }
 
-    console.log(`Users: ${defs.length} demo accounts ready (${defs.filter((d) => d.role === "admin").length} admin)`);
+    logger.info(`Users: ${defs.length} demo accounts ready (${defs.filter((d) => d.role === "admin").length} admin)`);
     return results;
 };
 
@@ -339,7 +340,7 @@ const seedCards = async () => {
     for (const card of CARDS) {
         await Card.updateOne({ cardNumber: card.cardNumber }, { $set: card }, { upsert: true });
     }
-    console.log(`Cards: ${CARDS.length} demo cards ready`);
+    logger.info(`Cards: ${CARDS.length} demo cards ready`);
 };
 
 // ---------------------------------------------------------------------------
@@ -392,7 +393,7 @@ const seedCoupons = async () => {
         if (result.upsertedCount) created += 1;
         else updated += 1;
     }
-    console.log(`Coupons: ${created} created, ${updated} updated`);
+    logger.info(`Coupons: ${created} created, ${updated} updated`);
     return Coupon.find({ code: { $in: coupons.map((c) => c.code) } });
 };
 
@@ -591,7 +592,7 @@ const seedQueries = async (users, rng) => {
         });
         created += 1;
     }
-    console.log(`Queries: seeded ${created} entries`);
+    logger.info(`Queries: seeded ${created} entries`);
 };
 
 const applyCouponUsage = async (couponTotals) => {
@@ -656,7 +657,7 @@ const seedActivity = async (userEntries) => {
         await seedQueries(userEntries.map((entry) => entry.user), rngQueries);
     }
 
-    console.log(`Activity: generated history for ${seededUsers} demo users`);
+    logger.info(`Activity: generated history for ${seededUsers} demo users`);
     return coupons;
 };
 
@@ -677,14 +678,14 @@ const resetDemoAccounts = async () => {
         AutoRechargeLog.deleteMany({ user_id: { $in: ids } }),
     ]);
     const result = await User.deleteMany({ _id: { $in: ids } });
-    console.log(`Reset: removed ${result.deletedCount} demo users and their activity`);
+    logger.info(`Reset: removed ${result.deletedCount} demo users and their activity`);
 };
 
 const run = async () => {
     await mongoose.connect(process.env.CONNECTION_STRING);
-    console.log("Connected to", mongoose.connection.name);
+    logger.info("Connected to", mongoose.connection.name);
     if (FORCE_RESET) {
-        console.log("Mode: --reset (rebuilding demo accounts and activity)");
+        logger.info("Mode: --reset (rebuilding demo accounts and activity)");
         await resetDemoAccounts();
     }
 
@@ -695,14 +696,14 @@ const run = async () => {
     await seedActivity(userEntries);
 
     await mongoose.disconnect();
-    console.log("\nSeed complete.");
-    console.log("Admin:  admin@recharge.test / Admin@1234");
-    console.log("User:   user@recharge.test / User@1234");
-    console.log("User:   priya@recharge.test / User@1234");
-    console.log(`Demo users: ${userEntries.length} total (${DEMO_DOMAIN})`);
+    logger.info("\nSeed complete.");
+    logger.info("Admin:  admin@recharge.test / Admin@1234");
+    logger.info("User:   user@recharge.test / User@1234");
+    logger.info("User:   priya@recharge.test / User@1234");
+    logger.info(`Demo users: ${userEntries.length} total (${DEMO_DOMAIN})`);
 };
 
 run().catch((error) => {
-    console.error("Seed failed:", error);
+    logger.error("Seed failed:", error);
     process.exit(1);
 });

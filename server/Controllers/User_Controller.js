@@ -3,6 +3,7 @@ const User = require("../Models/User");
 const bcrypt = require("bcrypt");
 const { sendMail } = require("../Utils/mailer");
 const { recordAudit } = require("../Utils/audit");
+const logger = require('../Utils/logger');
 
 const hashToken = (token) => crypto.createHash("sha256").update(token).digest("hex");
 
@@ -22,7 +23,7 @@ const getUser = async (req, res) => {
         const user = await User.findById(req.user.userId);
         res.status(200).json(user);
     } catch (error) {
-        console.error("GetUser Controller Error:", error);
+        logger.error("GetUser Controller Error:", error);
         res.status(500).json({ message: "Internal Server Error" });
     }
 };
@@ -67,7 +68,7 @@ const updateUser = async (req, res) => {
         if (error.code === 11000) {
             return res.status(400).json({ message: "Email or mobile number already in use" });
         }
-        console.error("UpdateUser Controller Error:", error);
+        logger.error("UpdateUser Controller Error:", error);
         res.status(500).json({ message: "Internal Server Error" });
     }
 };
@@ -96,7 +97,7 @@ const toggleAutoRecharge = async (req, res) => {
 
         res.status(200).json(updatedUser);
     } catch (error) {
-        console.error("Toggle Auto Recharge Error:", error);
+        logger.error("Toggle Auto Recharge Error:", error);
         res.status(500).json({ message: "Internal Server Error" });
     }
 };
@@ -128,7 +129,7 @@ const requestPasswordReset = async (req, res) => {
 
         return res.status(200).json(genericResponse);
     } catch (error) {
-        console.error("Request Password Reset Error:", error);
+        logger.error("Request Password Reset Error:", error);
         return res.status(500).json({ message: "Internal Server Error" });
     }
 };
@@ -162,7 +163,7 @@ const resetPassword = async (req, res) => {
 
         return res.status(200).json({ message: "Password reset successfully" });
     } catch (error) {
-        console.error("Reset Password Error:", error);
+        logger.error("Reset Password Error:", error);
         return res.status(500).json({ message: "Internal Server Error" });
     }
 };
@@ -189,7 +190,7 @@ const changePassword = async (req, res) => {
 
         return res.status(200).json({ message: "Password changed successfully" });
     } catch (error) {
-        console.error("Change Password Error:", error);
+        logger.error("Change Password Error:", error);
         return res.status(500).json({ message: "Internal Server Error" });
     }
 };
@@ -202,7 +203,7 @@ const logout = async (req, res) => {
         });
         return res.status(200).json({ message: "Logged out successfully" });
     } catch (error) {
-        console.error("Logout Error:", error);
+        logger.error("Logout Error:", error);
         return res.status(500).json({ message: "Internal Server Error" });
     }
 };
@@ -237,7 +238,7 @@ const deleteUser = async (req, res) => {
         });
         res.status(200).json({ message: "User deleted successfully" });
     } catch (error) {
-        console.error("Delete user error:", error);
+        logger.error("Delete user error:", error);
         res.status(500).json({ message: "Error deleting user" });
     }
 };
@@ -279,7 +280,7 @@ const changeUserRole = async (req, res) => {
 
         res.status(200).json(target);
     } catch (error) {
-        console.error("Change user role error:", error);
+        logger.error("Change user role error:", error);
         res.status(500).json({ message: "Error updating role" });
     }
 };
@@ -318,7 +319,7 @@ const toggleUserStatus = async (req, res) => {
 
         res.status(200).json(user);
     } catch (error) {
-        console.error("Toggle user status error:", error);
+        logger.error("Toggle user status error:", error);
         res.status(500).json({ message: "Error toggling user status" });
     }
 };

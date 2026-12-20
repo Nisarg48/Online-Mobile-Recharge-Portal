@@ -1,4 +1,5 @@
 const Recharge_Plan = require("../Models/Recharge_Plan");
+const logger = require('../Utils/logger');
 
 // Get Recharge_Plan
 const getRecharge_Plan = async (req, res) => {
@@ -12,7 +13,7 @@ const getRecharge_Plan = async (req, res) => {
         const recharge_Plan = await Recharge_Plan.find(filter).sort({ platform: 1, price: 1 });
         res.status(200).json(recharge_Plan);
     } catch (error) {
-        console.error("Error in getRecharge_Plan:", error);
+        logger.error("Error in getRecharge_Plan:", error);
         res.status(500).json({ error: "Internal Server Error" });
     }
 }
@@ -24,7 +25,7 @@ const getRecharge_PlanById = async (req, res) => {
         const recharge_Plan = await Recharge_Plan.findById(id);
         res.status(200).json(recharge_Plan);
     } catch (error) {
-        console.error("Error in getRecharge_PlanById:", error);
+        logger.error("Error in getRecharge_PlanById:", error);
         res.status(500).json({ error: "Internal Server Error" });
     }
 }
@@ -43,7 +44,7 @@ const addRecharge_Plan = async (req, res) => {
             res.status(403).json({ error: "Admin access required" });
         }
     } catch (error) {
-        console.error("Error in addRecharge_Plan:", error);
+        logger.error("Error in addRecharge_Plan:", error);
         res.status(500).json({ error: "Internal Server Error" });
     }
 };
@@ -62,7 +63,7 @@ const updateRecharge_Plan = async (req, res) => {
             res.status(403).json({ error: "Admin access required" });
         }
     } catch (error) {
-        console.error("Error in updateRecharge_Plan:", error);
+        logger.error("Error in updateRecharge_Plan:", error);
         res.status(500).json({ error: "Internal Server Error" });
     }
 };  
@@ -81,7 +82,7 @@ const deleteRecharge_Plan = async (req, res) => {
             res.status(403).json({ error: "Admin access required" });
         }
     } catch (error) {
-        console.error("Error in deleteRecharge_Plan:", error);
+        logger.error("Error in deleteRecharge_Plan:", error);
         res.status(500).json({ error: "Internal Server Error" });
     }
 };
@@ -96,7 +97,7 @@ const setPlanStatus = async (req, res) => {
         if (!plan) return res.status(404).json({ error: "Plan not found" });
         res.status(200).json(plan);
     } catch (error) {
-        console.error("Error in setPlanStatus:", error);
+        logger.error("Error in setPlanStatus:", error);
         res.status(500).json({ error: "Internal Server Error" });
     }
 };

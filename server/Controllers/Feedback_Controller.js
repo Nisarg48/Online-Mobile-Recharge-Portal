@@ -1,6 +1,7 @@
 const Feedback = require('../Models/Feedback');
 const Transaction = require('../Models/Transaction');
 const User = require('../Models/User');
+const logger = require('../Utils/logger');
 
 const hasCompletedRecharge = (userId) =>
     Transaction.exists({
@@ -82,7 +83,7 @@ const createFeedback = async (req, res) => {
             data: feedback,
         });
     } catch (err) {
-        console.error("Error creating feedback:", err);
+        logger.error("Error creating feedback:", err);
         return res.status(500).json({ success: false, message: "Server error" });
     }
 };
@@ -93,7 +94,7 @@ const getMyFeedback = async (req, res) => {
         const feedback = await Feedback.findOne({ 'user._id': req.user.userId }).lean();
         return res.status(200).json({ success: true, data: feedback || null });
     } catch (err) {
-        console.error("Error fetching user feedback:", err);
+        logger.error("Error fetching user feedback:", err);
         return res.status(500).json({ success: false, message: "Server error" });
     }
 };
@@ -107,7 +108,7 @@ const getPublicFeedback = async (req, res) => {
             .select("message rating user.name createdAt");
         return res.status(200).json({ success: true, data: feedbacks });
     } catch (err) {
-        console.error("Error fetching public feedback:", err);
+        logger.error("Error fetching public feedback:", err);
         return res.status(500).json({ success: false, message: "Server error" });
     }
 };
@@ -118,7 +119,7 @@ const getAllFeedback = async (req, res) => {
         const feedbacks = await Feedback.find().sort({ createdAt: -1 });
         return res.status(200).json({ success: true, data: feedbacks });
     } catch (err) {
-        console.error(err);
+        logger.error(err);
         return res.status(500).json({ success: false, message: "Server error" });
     }
 };
@@ -132,7 +133,7 @@ const deleteFeedback = async (req, res) => {
         }
         return res.status(200).json({ success: true, message: "Feedback deleted" });
     } catch (err) {
-        console.error("Error deleting feedback:", err);
+        logger.error("Error deleting feedback:", err);
         return res.status(500).json({ success: false, message: "Server error" });
     }
 };

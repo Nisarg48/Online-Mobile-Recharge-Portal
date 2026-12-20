@@ -1,11 +1,12 @@
 const mongoos = require("mongoose");
+const logger = require('../Utils/logger');
 
 const connectDB = async (url) => {
     try {
         const conn = await mongoos.connect(url);
-        console.log(`MongoDB Connected: ${conn.connection.host}`);
+        logger.info(`MongoDB Connected: ${conn.connection.host}`);
     } catch (error) {
-        console.log(error);
+        logger.error("MongoDB connection failed:", error.message);
         process.exit(1);
     }
 };

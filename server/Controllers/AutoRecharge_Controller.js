@@ -4,6 +4,7 @@ const Transaction = require("../Models/Transaction");
 const Recharge_Plan = require("../Models/Recharge_Plan");
 const AutoRechargeLog = require("../Models/AutoRechargeLog");
 const { notifyRechargeSuccess, notifyAutoRechargeFailure } = require("../Utils/notifications");
+const logger = require('../Utils/logger');
 
 // After this many consecutive failures we stop retrying and disable the
 // feature, so a wallet that is never topped up doesn't get checked forever.
@@ -37,7 +38,7 @@ const record = async (user, status, reason, extra = {}) => {
             }
         );
     } catch (error) {
-        console.error("Failed to write auto-recharge log:", error.message);
+        logger.error("Failed to write auto-recharge log:", error.message);
     }
 };
 
@@ -202,10 +203,10 @@ const autoRecharge = async (userId) => {
         });
         await notifyRechargeSuccess(debited, transaction);
 
-        console.log(`Auto recharge successful for ${user.mobile_no}`);
+        logger.info(`Auto recharge successful for ${user.mobile_no}`);
         return { status: "Success", transaction_id: transaction._id };
     } catch (error) {
-        console.error("Error in autoRecharge:", error);
+        logger.error("Error in autoRecharge:", error);
         if (user) {
             await record(user, "Failed", `Unexpected error: ${error.message}`, {});
         }
@@ -242,7 +243,7 @@ const listAutoRechargeLogs = async (req, res) => {
 
         return res.status(200).json({ success: true, data: logs });
     } catch (error) {
-        console.error("Error fetching auto-recharge logs:", error);
+        logger.error("Error fetching auto-recharge logs:", error);
         return res.status(500).json({ success: false, message: "Server error" });
     }
 };
@@ -261,7 +262,7 @@ const runAutoRecharge = async (req, res) => {
         const summary = await processDueAutoRecharges();
         return res.status(200).json({ success: true, summary });
     } catch (error) {
-        console.error("Error running auto-recharge:", error);
+        logger.error("Error running auto-recharge:", error);
         return res.status(500).json({ success: false, message: "Server error" });
     }
 };

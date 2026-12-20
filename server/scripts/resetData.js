@@ -12,20 +12,21 @@
  */
 require("dotenv").config();
 const mongoose = require("mongoose");
+const logger = require('../Utils/logger');
 
 const COLLECTIONS = ["transactions", "cards", "recharge_plans", "otps", "queries", "feedbacks"];
 
 const run = async () => {
     await mongoose.connect(process.env.CONNECTION_STRING);
-    console.log("Connected to", mongoose.connection.name);
+    logger.info("Connected to", mongoose.connection.name);
 
     for (const name of COLLECTIONS) {
         const exists = await mongoose.connection.db.listCollections({ name }).hasNext();
         if (exists) {
             await mongoose.connection.db.dropCollection(name);
-            console.log(`Dropped collection: ${name}`);
+            logger.info(`Dropped collection: ${name}`);
         } else {
-            console.log(`Skipped (not present): ${name}`);
+            logger.info(`Skipped (not present): ${name}`);
         }
     }
 
@@ -37,13 +38,13 @@ const run = async () => {
             $unset: { selectedPlan: "", planExpiryDate: "" },
         }
     );
-    console.log(`Cleared plan references on ${result.modifiedCount} user(s)`);
+    logger.info(`Cleared plan references on ${result.modifiedCount} user(s)`);
 
     await mongoose.disconnect();
-    console.log("Done. Run the Phase 3 seed next to populate plans and demo data.");
+    logger.info("Done. Run the Phase 3 seed next to populate plans and demo data.");
 };
 
 run().catch((error) => {
-    console.error("Reset failed:", error);
+    logger.error("Reset failed:", error);
     process.exit(1);
 });

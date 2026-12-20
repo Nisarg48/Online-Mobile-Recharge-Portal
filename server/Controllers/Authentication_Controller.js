@@ -3,6 +3,7 @@ const User = require("../Models/User");
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const { generateAccessToken, generateRefreshToken } = require("../Utils/jwtHelper");
+const logger = require('../Utils/logger');
 
 const hashToken = (token) => crypto.createHash("sha256").update(token).digest("hex");
 
@@ -33,7 +34,7 @@ const SignupUser = async (req, res) => {
 
         res.status(201).json({ message: "User registered successfully" });
     } catch (error) {
-        console.error("Signup Error:", error);
+        logger.error("Signup Error:", error);
         res.status(500).json({ message: "Server Error" });
     }
 };
@@ -68,7 +69,7 @@ const LoginUser = async (req, res) => {
 
         res.status(200).json({ accessToken, refreshToken, role: user.role });
     } catch (error) {
-        console.error("Login Error:", error);
+        logger.error("Login Error:", error);
         res.status(500).json({ message: "Server Error" });
     }
 };

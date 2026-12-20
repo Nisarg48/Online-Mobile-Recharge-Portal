@@ -1,5 +1,6 @@
 const jwt = require("jsonwebtoken");
 const User = require("../Models/User");
+const logger = require('../Utils/logger');
 
 const verifyToken = (req, res, next) => {
     const authHeader = req.headers["authorization"];
@@ -29,7 +30,7 @@ const verifyToken = (req, res, next) => {
             req.user = { userId: user._id.toString(), role: user.role };
             return next();
         } catch (error) {
-            console.error("Auth session check failed:", error);
+            logger.error("Auth session check failed:", error);
             return res.status(401).json({ message: "Session is no longer valid" });
         }
     });

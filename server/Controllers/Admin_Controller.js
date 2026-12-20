@@ -2,6 +2,7 @@ const User = require("../Models/User");
 const Transaction = require("../Models/Transaction");
 const AdminAuditLog = require("../Models/AdminAuditLog");
 const { recordAudit } = require("../Utils/audit");
+const logger = require('../Utils/logger');
 
 const PLATFORMS = ["Jio", "Airtel", "Vi"];
 const STATUSES = ["Success", "Pending", "Failed"];
@@ -185,7 +186,7 @@ const getDashboard = async (req, res) => {
             },
         });
     } catch (error) {
-        console.error("Dashboard error:", error);
+        logger.error("Dashboard error:", error);
         return res.status(500).json({ success: false, message: "Server error" });
     }
 };
@@ -300,7 +301,7 @@ const getRegions = async (_req, res) => {
             },
         });
     } catch (error) {
-        console.error("Regions error:", error);
+        logger.error("Regions error:", error);
         return res.status(500).json({ success: false, message: "Server error" });
     }
 };
@@ -349,7 +350,7 @@ const listAdminTransactions = async (req, res) => {
             },
         });
     } catch (error) {
-        console.error("Admin transactions error:", error);
+        logger.error("Admin transactions error:", error);
         return res.status(500).json({ success: false, message: "Server error" });
     }
 };
@@ -390,7 +391,7 @@ const adjustUserWallet = async (req, res) => {
             message: "Wallet updated",
         });
     } catch (error) {
-        console.error("Adjust wallet error:", error);
+        logger.error("Adjust wallet error:", error);
         return res.status(500).json({ success: false, message: "Server error" });
     }
 };
@@ -460,7 +461,7 @@ const refundTransaction = async (req, res) => {
             message: "Refund credited to the user's wallet",
         });
     } catch (error) {
-        console.error("Refund error:", error);
+        logger.error("Refund error:", error);
         return res.status(500).json({ success: false, message: "Server error" });
     }
 };
@@ -477,7 +478,7 @@ const listAuditLogs = async (req, res) => {
             .lean();
         return res.status(200).json({ success: true, data: items });
     } catch (error) {
-        console.error("Audit list error:", error);
+        logger.error("Audit list error:", error);
         return res.status(500).json({ success: false, message: "Server error" });
     }
 };

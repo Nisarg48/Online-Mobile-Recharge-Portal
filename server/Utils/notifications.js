@@ -1,4 +1,5 @@
 const { sendMail } = require("./mailer");
+const logger = require('./logger');
 
 // Best-effort recharge receipt email. Uses the mailer's console fallback when
 // SMTP is not configured, and never throws into the payment flow.
@@ -33,7 +34,7 @@ const notifyRechargeSuccess = async (user, transaction) => {
             text: lines.join("\n"),
         });
     } catch (error) {
-        console.error("[notifications] recharge success email failed:", error.message);
+        logger.error("[notifications] recharge success email failed:", error.message);
         return false;
     }
 };
@@ -64,7 +65,7 @@ const notifyAutoRechargeFailure = async (user, plan, reason, disabled) => {
             text: lines.join("\n"),
         });
     } catch (error) {
-        console.error("[notifications] auto-recharge failure email failed:", error.message);
+        logger.error("[notifications] auto-recharge failure email failed:", error.message);
         return false;
     }
 };

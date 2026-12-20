@@ -1,6 +1,7 @@
 const Query = require("../Models/Query");
 const User = require("../Models/User");
 const { sendMail } = require("../Utils/mailer");
+const logger = require('../Utils/logger');
 
 // Submit a new query (User)
 const submitQuery = async (req, res) => {
@@ -31,7 +32,7 @@ const submitQuery = async (req, res) => {
         res.status(201).json({ message: "Query submitted successfully", query: newQuery });
 
     } catch (error) {
-        console.error("Error in submitQuery:", error);
+        logger.error("Error in submitQuery:", error);
         res.status(500).json({ error: "Internal Server Error", details: error.message });
     }
 };
@@ -103,7 +104,7 @@ const updateQuery = async (req, res) => {
         });
 
     } catch (error) {
-        console.error("Error in updateQuery:", error);
+        logger.error("Error in updateQuery:", error);
         res.status(500).json({ error: "Internal Server Error", details: error.message });
     }
 };

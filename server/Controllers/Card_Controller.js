@@ -2,6 +2,7 @@ const Card = require("../Models/Card.js");
 const OTP = require("../Models/OTP.js");
 const Transaction = require("../Models/Transaction.js");
 const Plan = require("../Models/Recharge_Plan.js");
+const logger = require('../Utils/logger');
 require("dotenv").config();
 const { sendOtp } = require("../Utils/notifier.js");
 const {
@@ -167,7 +168,7 @@ const verify_card_details = async (req, res) => {
             discount_amount: discount,
         });
     } catch (error) {
-        console.error("Payment Error:", error);
+        logger.error("Payment Error:", error);
         return res.status(500).json({ message: "Server error, please try again." });
     }
 };
@@ -285,7 +286,7 @@ const verify_otp = async (req, res) => {
             .status(200)
             .json({ success: true, message: "Transaction successful!" });
     } catch (error) {
-        console.error("OTP Verification Error:", error);
+        logger.error("OTP Verification Error:", error);
         return res.status(500).json({ message: "Server error, please try again." });
     }
 };
@@ -304,7 +305,7 @@ const cancel_transaction = async (req, res) => {
             .status(200)
             .json({ success: true, message: "Transaction cancelled!" });
     } catch (error) {
-        console.error("Cancel Transaction Error:", error);
+        logger.error("Cancel Transaction Error:", error);
         return res.status(500).json({ message: "Server error, please try again." });
     }
 };

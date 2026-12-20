@@ -1,5 +1,6 @@
 const AdminAuditLog = require("../Models/AdminAuditLog");
 const User = require("../Models/User");
+const logger = require('./logger');
 
 // Best-effort audit write: a logging failure must never fail the admin action
 // that already succeeded. The request object is passed so we can capture who
@@ -20,7 +21,7 @@ const recordAudit = async (req, { action, targetType, targetId, target_type, tar
             details: details || "",
         });
     } catch (error) {
-        console.error("Audit log error:", error.message);
+        logger.error("Audit log error:", error.message);
     }
 };
 
