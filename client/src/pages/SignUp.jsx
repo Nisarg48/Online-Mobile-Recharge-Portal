@@ -2,7 +2,7 @@
 import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
-import axios from "axios";
+import API from "../Utils/api";
 import { INDIAN_STATES } from "../Utils/regions";
 
 function SignUp() {
@@ -10,13 +10,12 @@ function SignUp() {
     const { register, handleSubmit, formState: { errors } } = useForm();
     const onSubmit = async (data) => {
         try {
-            const response = await axios.post("http://localhost:4848/Mobile-Recharge-Portal/auth/signup", data);
-            console.log("Signup Success:", response.data);
+            await API.post("/auth/signup", data);
             alert("Account created successfully!");
             navigate("/login");
         } catch (error) {
-            console.error("Signup Error:", error.response.data);
-            alert(error.response.data.message || "Signup failed. Please try again.");
+            console.error("Signup Error:", error.response?.data);
+            alert(error.response?.data?.message || "Signup failed. Please try again.");
         }
     };
 
