@@ -193,10 +193,10 @@ const Coupon_Management = () => {
                                     <td className="p-3 text-gray-400">{c.description || "-"}</td>
                                     <td className="p-3 text-gray-300">{typeLabel(c.type)}</td>
                                     <td className="p-3 text-right text-white">
-                                        {c.type === "percent" ? `${c.value}%` : `₹{c.value}`}
+                                        {c.type === "percent" ? `${c.value}%` : `₹${c.value}`}
                                     </td>
                                     <td className="p-3 text-right text-gray-400">
-                                        {c.minAmount > 0 ? `₹{c.minAmount}` : "-"}
+                                        {c.minAmount > 0 ? `₹${c.minAmount}` : "-"}
                                     </td>
                                     <td className="p-3 text-center">{statusBadge(c.active)}</td>
                                     <td className="p-3 text-center text-gray-400 text-xs">
